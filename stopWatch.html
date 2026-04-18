@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  </style>">
+  <title>Document</title>
+</head>
+<body>
+  
+  <section>
+    <p id="countDown">"00:00:00"</p>
+    <div class="buttons">
+      <button class="start_btn" onclick="startTime()">Start</button>
+      <button class="reset_btn" onclick="resetTime()">Reset</button>
+      <button class="stop_btn" onclick="stopTime()">Stop</button>
+      <button class="time_btn" onclick="getTimeValue()">Get Time</button>
+      <button class="clear_btn" onclick="clearTime()">Clear</button>
+    </div>
+    <div class="reset_value">
+
+    </div>
+  </section>
+
+  <script>
+    const countDownElement = document.getElementById("countDown");
+    const resetValueElement = document.querySelector(".reset_value");
+    const startBtn = document.querySelector(".start_btn");
+
+    // let cnt = 0;
+    let timeStamp = 0;
+    let elapsedTime = 0;
+    let intervalId;
+
+    const startTime = () => {
+      // intervalId = setInterval(() => {
+      //   countDownElement.innerText = cnt++;
+      // }, 1000);
+
+      timeStamp = Date.now() - elapsedTime;
+
+      intervalId = setInterval(() => {
+        elapsedTime = Date.now() - timeStamp;
+        let minutes = Math.floor(elapsedTime / 60000);
+        let seconds = Math.floor((elapsedTime % 60000) / 1000);
+        let milliseconds = Math.floor((elapsedTime % 60000) / 10);
+
+        countDownElement.innerText = `${pad(minutes)}:${pad(seconds)}:${pad(milliseconds)}`;
+      }, 10);
+    }
+
+    function pad(num) {
+      return num.toString().padStart(2, "0");
+    }
+
+    const stopTime = () => {
+        clearInterval(intervalId);
+    }
+
+    function resetTime() {
+      elapsedTime = 0;
+      countDownElement.innerHTML = "00:00:00";
+    }
+
+    function clearTime() {
+      elapsedTime = 0;
+      countDownElement.innerHTML = "00:00:00";;
+    }
+
+    function getTimeValue() {
+      resetValueElement.innerHTML += `<div> 
+        <h3>Time marked at:</h3>
+        <span>${countDownElement.innerText}</span> 
+      <div>`;
+    }
+  </script>
+</body>
+</html>

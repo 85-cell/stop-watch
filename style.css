@@ -1,0 +1,140 @@
+
+/* Background */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+/* Main Section */
+#circle {
+  text-align: center;
+}
+
+/* Glass Circle */
+#countDown {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Glass Effect */
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.25),
+    inset 0 0 10px rgba(255, 255, 255, 0.2);
+
+  margin: 20px auto;
+}
+
+/* Time Text */
+.para {
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* Buttons */
+.buttons {
+  margin-top: 20px;
+}
+
+/* Apple-style Buttons */
+button {
+  padding: 10px 16px;
+  margin: 6px;
+  border-radius: 20px;
+  border: none;
+
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+/* Hover */
+button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Click effect */
+button:active {
+  transform: scale(0.95);
+}
+
+/* Lap Section */
+.reset_value {
+  margin-top: 20px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+/* Lap Cards */
+.reset_value div {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  padding: 10px;
+  margin: 10px auto;
+  width: 220px;
+
+  border-radius: 12px;
+
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+
+  animation: fadeIn 0.3s ease;
+}
+
+/* Text inside lap */
+.reset_value h3 {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.reset_value span {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Scrollbar (Apple style) */
+.reset_value::-webkit-scrollbar {
+  width: 5px;
+}
+
+.reset_value::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.3);
+  border-radius: 10px;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
